@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Amike AI | IELTS Academic Writing Coach</title>
+<meta name="description" content="Practise IELTS Academic Writing with original tasks, timed mocks, draft history and AI feedback you can explore and challenge.">
+<link rel="canonical" href="https://alpamys-code.github.io/Ai-writing-Balance/amike/">
+<link rel="stylesheet" href="studio.css"><script defer src="../config.js"></script><script defer src="studio.js"></script>
+</head><body>
+<header><div class="wrap top"><a class="brand" href="index.html"><b aria-hidden="true">a.</b> Amike AI</a><nav><a href="#history">My writing</a><a href="../index.html">Research project</a></nav></div></header>
+<main class="wrap">
+<section class="intro"><div><p class="eyebrow">IELTS ACADEMIC</p><h1>Writing studio<span>.</span></h1><p>Write a response, explore the feedback and try your own revision.</p></div>
+<div class="stamp" aria-hidden="true"><i>Aa</i><em></em></div></section>
+<form id="editor">
+<div class="toolbar"><label>Session <select id="mode"><option value="practice">Writing practice</option><option value="mock">60-minute mock</option></select></label>
+<label>Task <select id="skill"><option value="task2">Task 2 · Essay</option><option value="task1">Task 1 · Data report</option></select></label><output id="clock"></output></div>
+<div class="workspace"><section class="panel prompt"><p class="eyebrow">THE TASK</p><h2 id="promptTitle"></h2><p id="instructions"></p><div id="source"></div>
+<label id="customLabel" for="custom">Your essay question</label><textarea id="custom" rows="3" maxlength="1100"></textarea>
+<p id="target" class="meta"></p></section>
+<section class="panel"><div class="heading"><h2>Your response</h2><output id="count">0 words</output></div>
+<label class="sr" for="draft">Your response</label><textarea id="draft" maxlength="12000" rows="12" placeholder="Start writing here…"></textarea>
+<p class="meta" id="saved"></p><div class="actions"><button id="submit" class="primary">Review my writing</button><button type="button" id="archive">Save to history</button></div>
+<p class="meta">Requesting AI feedback sends the task and your writing to the coach. Remove names and personal details first.</p>
+</section></div>
+<details id="coaching"><summary>Ask the writing coach</summary><div class="actions" id="questions"></div><p id="answer" aria-live="polite"></p></details>
+</form>
+<p id="notice" role="status"></p><section id="review" class="panel" hidden tabindex="-1"></section>
+<section id="history" class="panel"><div class="heading"><h2>My writing</h2><button id="export" type="button">Export history</button></div>
+<p class="meta">Saved in this browser. Export your work before clearing site data.</p><div id="progress"></div><div id="entries"></div></section>
+</main><footer class="wrap">Amike AI · AI Writing Balance</footer></body></html>

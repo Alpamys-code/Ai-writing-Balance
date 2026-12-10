@@ -1,98 +1,193 @@
-/* Run with NODE_PATH pointing to a node_modules directory containing jsdom. */
+/* Run with Playwright installed. Set CHROMIUM_PATH to use a system browser. */
 const assert = require("node:assert/strict");
-const fs = require("node:fs");
+const fs = require("node:fs/promises");
 const path = require("node:path");
-const {JSDOM,VirtualConsole} = require("jsdom");
-const root = path.resolve(__dirname,"..");
-const html = fs.readFileSync(path.join(root,"index.html"),"utf8");
-const tick = () => new Promise(resolve=>setTimeout(resolve,0));
-
-function setup(endpoint="",fetcher) {
-  const errors=[];const vc=new VirtualConsole();vc.on("jsdomError",error=>errors.push(error));
-  const dom=new JSDOM(html,{url:"https://alpamys-code.github.io/Ai-writing-Balance/",runScripts:"outside-only",virtualConsole:vc,pretendToBeVisual:true});
-  const w=dom.window;let calls=0;
-  w.HTMLElement.prototype.scrollIntoView=function(){};
-  w.matchMedia=()=>({matches:true});
-  w.fetch=async(...args)=>{calls++;if(fetcher)return fetcher(...args);throw new Error("Unexpected network request");};
-  w.eval(fs.readFileSync(path.join(root,"config.js"),"utf8"));
-  w.SCRIBE_CONFIG.coach.endpoint=endpoint;
-  w.eval(fs.readFileSync(path.join(root,"script.js"),"utf8"));
-  w.eval(fs.readFileSync(path.join(root,"coach.js"),"utf8"));
-  return {dom,w,d:w.document,errors,calls:()=>calls};
-}
-const draft="I believe students should learn to write their own essays because explaining a reason is part of learning. For example, planning an argument helps a writer notice missing evidence. However, a useful tool can ask questions without replacing that work.";
-const feedback={kind:"assessment",scorable:true,message:"An approximate review.",overall:6,criteria:Object.fromEntries(["taskResponse","coherenceCohesion","lexicalResource","grammarAccuracy"].map(k=>[k,{band:6,reason:"The draft states a position.",strength:"A position is identifiable.",improvement:"Develop an example.",quote:"I believe"}])),strengths:["A position is identifiable."],improvements:["Develop an example."],nextStep:"Choose one reason and explain its supporting example."};
-const questionReply={kind:"question",answer:"Give each paragraph one clear job and connect it to your main position.",nextStep:"Label each paragraph's role."};
-
-(async()=>{
-  const site=setup();const {d,w}=site;
-  assert.equal(d.querySelectorAll("h1").length,1);
-  const ids=[...d.querySelectorAll("[id]")].map(el=>el.id);
-  assert.equal(new Set(ids).size,ids.length,"IDs must be unique");
-  for(const anchor of d.querySelectorAll('a[href^="#"]')) assert.ok(d.querySelector(anchor.getAttribute("href")),`Missing anchor ${anchor.href}`);
-  for(const node of d.querySelectorAll("[src],link[href]")) {
-    const ref=node.getAttribute("src")||node.getAttribute("href");
-    if(!ref || /^(https?:|data:|#)/.test(ref))continue;
-    assert.ok(fs.existsSync(path.resolve(root,ref)),`Missing file ${ref}`);
-  }
-  for(const image of d.querySelectorAll("img")) assert.ok(image.alt.length>8);
-  assert.equal(d.documentElement.lang,"en");
-  assert.equal(d.querySelector('meta[name="viewport"]').content,"width=device-width, initial-scale=1.0");
-  assert.ok(d.querySelector('link[rel="canonical"]').href.endsWith("/Ai-writing-Balance/"));
-  assert.equal(d.querySelectorAll(".review-card").length,4);
-  d.getElementById("reviewsMore").click();
-  assert.equal(d.querySelectorAll(".review-card").length,10);
-  assert.equal(d.getElementById("reviewsMore").getAttribute("aria-expanded"),"true");
-  assert.equal(d.querySelectorAll(".demo-tag").length,10);
-  d.getElementById("reviewsMore").click();assert.equal(d.querySelectorAll(".review-card").length,4);
-  d.querySelector('[data-condition="assisted"]').click();assert.match(d.getElementById("conditionPanel").textContent,/23/);
-  d.querySelector('[data-zone="red"]').click();assert.match(d.getElementById("zoneDetailTitle").textContent,/outsource/);
-  d.querySelector('[data-essay-tab="template"]').click();assert.ok(d.querySelector('[data-essay-panel="template"]').classList.contains("active"));
-  d.querySelector(".menu-toggle").click();assert.equal(d.querySelector(".menu-toggle").getAttribute("aria-expanded"),"true");
-  d.getElementById("feedbackFab").click();assert.equal(d.getElementById("feedbackOverlay").getAttribute("aria-hidden"),"false");
-  d.dispatchEvent(new w.KeyboardEvent("keydown",{key:"Escape"}));assert.equal(d.getElementById("feedbackOverlay").getAttribute("aria-hidden"),"true");
-  assert.equal(d.getElementById("fbSubmitBtn").disabled,true,"Disconnected form must not pretend to submit");
-  assert.equal(d.querySelector('label[for="fbPublicConsent"] span').textContent,"I consent to having my review displayed publicly.");
-  assert.doesNotMatch(fs.readFileSync(path.join(root,"script.js"),"utf8"),/rating=gt\.4|rating > 4/);
-  const field=d.getElementById("coachEssay");const form=d.getElementById("coachForm");
-  d.getElementById("coachTask").value="Should artificial intelligence be used in schools?";
-  field.value="Too short";form.dispatchEvent(new w.Event("submit",{cancelable:true}));
-  assert.match(d.getElementById("coachNotice").textContent,/20 words/);
-  field.value=draft;field.dispatchEvent(new w.Event("input"));
-  assert.match(d.getElementById("coachWordCount").textContent,/words/);
-  for(const focus of ["structure","argument","grammar","vocabulary"]) {
-    d.querySelector(`[data-focus="${focus}"]`).click();
-    form.dispatchEvent(new w.Event("submit",{cancelable:true}));
-    assert.equal(d.getElementById("coachResponse").hidden,true);
-    assert.match(d.getElementById("coachNotice").textContent,/not connected yet/);
-  }
-  field.value+=" Added revision.";field.dispatchEvent(new w.Event("input"));
-  assert.equal(d.getElementById("coachResponse").hidden,true,"Do not leave stale feedback after editing");
-  assert.equal(site.calls(),0,"Unconnected service must not send drafts or invent results");assert.deepEqual(site.errors,[]);site.dom.window.close();
-
-  let payload;
-  const live=setup("https://coach.example/api/coach",async(url,options)=>{
-    payload=JSON.parse(options.body);return {ok:true,json:async()=>payload.action==="question"?questionReply:feedback};
+const http = require("node:http");
+const { pathToFileURL } = require("node:url");
+const { chromium } = require("playwright");
+const root = path.resolve(__dirname, "..");
+const essay =
+  "The number of visitors have increased over the last year. More students use the library every week because it offers a quiet space to study.";
+const quote = "The number of visitors have increased";
+const criteria = Object.fromEntries(
+  [
+    "taskResponse",
+    "coherenceCohesion",
+    "lexicalResource",
+    "grammarAccuracy",
+  ].map((k) => [
+    k,
+    {
+      band: 6,
+      reason: "The draft includes a comparison.",
+      strength: "Clear topic.",
+      improvement: "Develop one example.",
+      quote: "",
+    },
+  ]),
+);
+async function main() {
+  const server = http.createServer(async (req, res) => {
+    let p = new URL(req.url, "http://localhost").pathname;
+    if (p.endsWith("/")) p += "index.html";
+    const file = path.resolve(root, "." + p);
+    if (!file.startsWith(root + path.sep)) {
+      res.writeHead(403).end();
+      return;
+    }
+    try {
+      const data = await fs.readFile(file);
+      const type = {
+        ".js": "application/javascript",
+        ".css": "text/css",
+        ".html": "text/html",
+        ".svg": "image/svg+xml",
+      }[path.extname(file)];
+      res
+        .writeHead(200, { "Content-Type": type || "application/octet-stream" })
+        .end(data);
+    } catch {
+      res.writeHead(404).end();
+    }
   });
-  live.d.getElementById("coachEssay").value=draft;
-  live.d.getElementById("coachTask").value="Should artificial intelligence be used in schools?";
-  live.d.getElementById("coachForm").dispatchEvent(new live.w.Event("submit",{cancelable:true}));await tick();
-  assert.equal(payload.essay,draft);assert.equal(payload.action,"assess");
-  assert.match(live.d.getElementById("coachResponseMode").textContent,/AI TASK 2 ESTIMATE/);
-  assert.equal(live.d.querySelectorAll(".coach-criterion").length,4);
-  assert.match(live.d.querySelector(".coach-band-summary").textContent,/6\.0/);
-  live.d.getElementById("coachEssay").value="";
-  live.d.querySelector('[data-focus="grammar"]').click();await tick();
-  assert.equal(payload.action,"question");assert.equal(payload.focus,"grammar");assert.equal(payload.essay,"");
-  assert.match(live.d.querySelector(".coach-answer").textContent,/paragraph/);
-  assert.equal(live.d.getElementById("coachSubmit").disabled,false);assert.deepEqual(live.errors,[]);live.dom.window.close();
-
-  const failed=setup("https://coach.example/api/coach",async()=>{throw new Error("Network unavailable");});
-  failed.d.getElementById("coachEssay").value=draft;
-  failed.d.getElementById("coachTask").value="Should artificial intelligence be used in schools?";
-  failed.d.getElementById("coachForm").dispatchEvent(new failed.w.Event("submit",{cancelable:true}));await tick();
-  assert.equal(failed.d.getElementById("coachResponse").hidden,true,"Never substitute a canned review");
-  assert.match(failed.d.getElementById("coachNotice").textContent,/Network unavailable/);
-  assert.equal(failed.d.getElementById("coachSubmit").disabled,false);assert.deepEqual(failed.errors,[]);failed.dom.window.close();
-  console.log("PASS: document/asset links, 4/10 reviews, consent, tabs/modals, real AI question dispatch, 4-criterion rendering and failure without fake feedback.");
-})().catch(error=>{console.error(error);process.exitCode=1;});
+  await new Promise((r) => server.listen(0, "127.0.0.1", r));
+  let browser;
+  try {
+    browser = await chromium.launch({
+      executablePath: process.env.CHROMIUM_PATH || undefined,
+      headless: true,
+      args: ["--no-sandbox"],
+    });
+    const page = await browser.newPage();
+    const errors = [],
+      calls = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    page.on("dialog", (dialog) => dialog.accept());
+    await page.route("https://fonts.**", (r) => r.abort());
+    const localHome = pathToFileURL(path.join(root, "index.html")).href;
+    await page.goto(localHome);
+    await page.locator(".hero-actions a").first().click();
+    await page.waitForURL("**/amike/index.html");
+    await page.locator("#draft").fill(essay);
+    assert.match(await page.locator("#count").textContent(), /[1-9]\d* words/);
+    assert.equal(await page.locator(".workspace").evaluate(el => getComputedStyle(el).display), "grid");
+    await page.locator("#archive").click();
+    await page.reload();
+    assert.equal(await page.locator(".entry").count(), 1);
+    await page.locator(".brand").click();
+    await page.getByRole("link", {name:"Research project"}).click();
+    await page.waitForURL(localHome);
+    await page.route("**/api/coach", async (r) => {
+      const body = r.request().postDataJSON();
+      calls.push(body);
+      const data =
+        body.action === "challenge"
+          ? {
+              kind: "challenge",
+              decision: "upheld",
+              explanation: "The subject is singular.",
+            }
+          : body.action === "question"
+            ? {
+                kind: "question",
+                answer: "Compare two figures.",
+                nextStep: "Choose a group.",
+              }
+            : {
+                kind: "assessment",
+                overall: 6,
+                criteria,
+                issues: body.essay.includes(quote)
+                  ? [
+                      {
+                        quote,
+                        criterion: "grammarAccuracy",
+                        explanation: "Check subject–verb agreement.",
+                      },
+                    ]
+                  : [],
+                message: "Practice estimate.",
+                nextStep: "Review your evidence.",
+              };
+      await r.fulfill({ json: data });
+    });
+    const home = "http://127.0.0.1:" + server.address().port + "/";
+    await page.goto(home);
+    await page.locator("#feedbackFab").click();
+    assert.deepEqual(errors, []);
+    await page.locator("#suggestion").waitFor({ timeout: 3000 });
+    await page.keyboard.press("Escape");
+    await page.locator('[data-condition="assisted"]').click();
+    assert.match(await page.locator("#conditionPanel").innerText(), /23/);
+    await page.locator('[data-zone="red"]').click();
+    assert.match(
+      await page.locator("#zoneDetailTitle").innerText(),
+      /outsource/,
+    );
+    await page.locator('[data-essay-tab="template"]').click();
+    assert.ok(await page.locator('[data-essay-panel="template"]').isVisible());
+    const broken = await page
+      .locator('a[href^="#"]')
+      .evaluateAll((links) =>
+        links
+          .filter((a) => !document.getElementById(a.hash.slice(1)))
+          .map((a) => a.hash),
+      );
+    assert.deepEqual(broken, []);
+    await page.goto(home + "#scribe-ai");
+    await page.reload();
+    await page.waitForURL("**/amike/index.html");
+    await page.locator("#draft").fill(essay);
+    await page.reload();
+    assert.equal(await page.locator("#draft").inputValue(), essay);
+    await page.locator("#submit").click();
+    await page.locator("a.mark").first().click();
+    assert.match(page.url(), /#note-0$/);
+    await page
+      .getByText("Challenge this feedback", { exact: true })
+      .first()
+      .click();
+    await page.locator(".objection").fill("What is the subject here?");
+    await page.getByText("Ask for a second look").click();
+    await page.getByText(/Second look · upheld/).waitFor();
+    await page.getByText("Revise this response").click();
+    await page
+      .locator("#draft")
+      .fill(essay + " I would compare weekdays and weekends.");
+    await page.locator("#archive").click();
+    assert.equal(await page.locator(".entry").count(), 2);
+    const download = page.waitForEvent("download");
+    await page.locator("#export").click();
+    assert.equal(
+      (await download).suggestedFilename(),
+      "amike-writing-history.json",
+    );
+    await page.locator("#mode").selectOption("mock");
+    assert.ok(await page.locator("#source table").isVisible());
+    await page.locator("#draft").fill(essay);
+    await page.locator("#skill").selectOption("task2");
+    await page.locator("#draft").fill(essay);
+    await page.locator("#submit").click();
+    await page.getByText(/Estimated mock band: 6.0/).waitFor();
+    assert.ok(
+      calls.some((p) => p.action === "assess-task1" && p.task.includes("510")),
+    );
+    await page.setViewportSize({ width: 375, height: 780 });
+    assert.ok(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    );
+    assert.deepEqual(errors, []);
+    console.log(
+      "PASS: research page, old QR link, responsive studio, local history, export, linked comments, challenge, revision and two-task mock with simulated AI.",
+    );
+  } finally {
+    if (browser) await browser.close();
+    server.close();
+  }
+}
+main().catch((e) => {
+  console.error(e);
+  process.exitCode = 1;
+});

@@ -27,3 +27,16 @@ assert.equal((await worker.fetch(req(),{...env,AI:{run:async()=>({response:badQu
 assert.equal((await worker.fetch(req(),{...env,AI:{run:async()=>{throw new Error("free quota limit");}}})).status,429);
 assert.equal((await worker.fetch(req(),{...env,AI:{run:async()=>{throw new Error("network failure");}}})).status,502);
 console.log("PASS: free AI binding, health, CORS, validation, actual-question dispatch, 4-criterion estimates, short-draft handling and model errors (mocked model).");
+const reportEnv={...env,AI:{run:async(model,params)=>{
+  const payload=JSON.parse(params.messages[1].content);
+  assert.equal(payload.taskType,"Academic Task 1");
+  assert.ok(payload.task.includes("510"));
+  return {response:{...structuredClone(data),issues:[{criterion:"grammarAccuracy",quote:"fabricated phrase",explanation:"Test comment."}]}};
+}}};
+const report=await worker.fetch(req({action:"assess-task1",task:"Compare library visits from 320 to 510.",essay}),reportEnv);
+assert.equal(report.status,200);assert.deepEqual((await report.json()).issues,[]);
+const challenge={action:"challenge",task:"Should AI support students?",essay,comment:"Check subject agreement.",objection:"What is the subject here?"};
+assert.equal((await worker.fetch(req({...challenge,objection:""}),env)).status,400);
+const reconsidered=await worker.fetch(req(challenge),{...env,AI:{run:async()=>({response:{decision:"uncertain",explanation:"The complete sentence permits two readings."}})}});
+assert.equal(reconsidered.status,200);assert.equal((await reconsidered.json()).decision,"uncertain");
+console.log("PASS: Task 1 context, excerpt verification, challenge validation and uncertain outcomes.");

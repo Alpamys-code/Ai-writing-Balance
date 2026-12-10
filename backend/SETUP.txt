@@ -1,4 +1,4 @@
-SCRIBE AI — FREE CLOUDFLARE WORKERS AI
+AMIKE AI — FREE CLOUDFLARE WORKERS AI
 
 CURRENT DEPLOYMENT
 https://scribe-writing-coach.alpakuday2010.workers.dev/
@@ -14,7 +14,8 @@ compute allowance, not 10,000 requests. When exhausted, requests fail until rese
 do not upgrade to Workers Paid if you want to stay within the free allocation.
 
 DASHBOARD SETUP (NO TERMINAL)
-1. Open https://dash.cloudflare.com/ -> Workers & Pages -> Create application.
+For the existing site, open Workers & Pages -> scribe-writing-coach -> Edit code. Go straight to step 3.
+1. For a fresh installation only, open https://dash.cloudflare.com/ -> Workers & Pages -> Create application.
 2. Select a simple Worker template (Hello World if offered) and name it
    scribe-writing-coach. Alternatively the LLM Chat App template creates an AI app;
    we will replace its Worker script with our own. Choose Deploy/Create and deploy.
@@ -24,7 +25,7 @@ DASHBOARD SETUP (NO TERMINAL)
    Choose Workers AI, enter the binding name exactly AI, and save/deploy.
    If an AI binding already exists with that exact name, keep it.
 5. Open the Worker's public https://...workers.dev/ URL.
-   Our status page must show "service":"Scribe AI" and "connected":true.
+   After updating the existing Worker, the status page shows "service":"Amike AI", "version":2 and "connected":true. Task 1, specific corrections and challenge requests use this updated version.
    This check does not spend AI quota. It checks the binding, not model availability.
 6. Share only that public URL so it can be inserted in the website config.
    Do not share a password, login code, account token or private key.

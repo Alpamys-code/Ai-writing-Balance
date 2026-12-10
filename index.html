@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Explore responsible AI-assisted essay writing with AI Writing Balance: a school research project, pilot comparison and Scribe AI writing-coach prototype.">
+  <meta name="description" content="Explore responsible AI-assisted essay writing with AI Writing Balance: a school research project, pilot comparison and Amike AI writing-coach prototype.">
   <meta name="theme-color" content="#102b55">
   <meta name="author" content="Kudaibergen Alpamys and Nurtayeva Aklima">
   <link rel="canonical" href="https://alpamys-code.github.io/Ai-writing-Balance/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="AI Writing Balance | Responsible AI for English Essays">
-  <meta property="og:description" content="Keep the thinking yours. Explore our school research, writing workflow and Scribe AI coaching prototype.">
+  <meta property="og:description" content="Keep the thinking yours. Explore our school research, writing workflow and Amike AI coaching prototype.">
   <meta property="og:url" content="https://alpamys-code.github.io/Ai-writing-Balance/">
   <meta property="og:image" content="https://alpamys-code.github.io/Ai-writing-Balance/assets/team.webp">
   <meta name="twitter:card" content="summary_large_image">
@@ -28,7 +28,7 @@
   <div class="glow glow-2"></div>
 
   <!-- Permanent Upper-Right Feedback Button -->
-  <button class="feedback-fab" id="feedbackFab" type="button" aria-label="Open Scribe AI student feedback and reviews" aria-haspopup="dialog" aria-controls="feedbackOverlay">
+  <button class="feedback-fab" id="feedbackFab" type="button" aria-label="Suggest an improvement" aria-haspopup="dialog" aria-controls="feedbackOverlay">
     <span class="feedback-fab-icon" aria-hidden="true">★</span>
     <span>Feedback</span>
   </button>
@@ -44,17 +44,17 @@
       <a href="#experiment">Experiment</a>
       <a href="#results">Results</a>
       <a href="#zones">Balance Model</a>
-      <a href="#scribe-ai">Scribe AI</a>
+      <a href="amike/index.html">Amike AI</a>
       <a href="#essay-lab">Essay Lab</a>
     </nav>
-    <a class="nav-btn" href="#scribe-ai">Try the coach</a>
+    <a class="nav-btn" href="amike/index.html">Open Amike AI</a>
   </header>
 
   <main id="top">
 
     <section class="hero section">
       <div class="hero-copy reveal">
-        <div class="eyebrow"><span class="pulse"></span> SCRIBE AI · SCHOOL RESEARCH PROJECT · 2026</div>
+        <div class="eyebrow"><span class="pulse"></span> AMIKE AI · SCHOOL RESEARCH PROJECT · 2026</div>
         <h1>The Death of<br><span>Essay Writing?</span></h1>
         <p class="hero-subtitle">How Generative AI Is Reshaping English Education</p>
         <div class="project-goal">
@@ -62,7 +62,7 @@
           <p>To explore how AI feedback can improve English essay writing while keeping students responsible for their ideas, decisions and understanding.</p>
         </div>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#scribe-ai">Try Scribe AI coach</a>
+          <a class="btn btn-primary" href="amike/index.html">Try Amike AI coach</a>
           <a class="btn btn-ghost" href="#experiment">Explore the research</a>
         </div>
         <div class="hero-meta">
@@ -76,7 +76,7 @@
         <div class="orbit orbit-a"></div>
         <div class="orbit orbit-b"></div>
         <div class="ai-core">
-          <span class="core-small">SCRIBE</span>
+          <span class="core-small">AMIKE</span>
           <span class="core-big">AI</span>
           <span class="core-line"></span>
           <span class="core-small">YOUR IDEAS FIRST</span>
@@ -344,51 +344,7 @@
       </div>
     </section>
 
-    <section class="section coach-section" id="scribe-ai" aria-labelledby="coachTitle">
-      <div class="coach-intro">
-        <div class="section-heading">
-          <span class="section-number">SCRIBE AI · IELTS TASK 2 WRITING COACH</span>
-          <h2 id="coachTitle">Understand your writing.<br><span>Know what to improve.</span></h2>
-          <p>Ask a ready-made question or submit your own essay for AI feedback using the four IELTS Writing Task 2 assessment criteria.</p>
-        </div>
-        <div class="coach-principles">
-          <div><strong>Four criteria, explained</strong><p>Task Response, Coherence and Cohesion, Lexical Resource, and Grammatical Range and Accuracy.</p></div>
-          <div><strong>Strengths and next steps</strong><p>See what is working, what needs attention and what you can revise yourself.</p></div>
-          <div><strong>Support, not a replacement essay</strong><p>Ready-made questions ask the AI for guidance. Your ideas and final writing stay yours.</p></div>
-        </div>
-        <p class="prototype-note">Powered by a connected language model when available. Scores are approximate AI estimates for Task 2, not official IELTS results or a complete IELTS Writing band. No rule-based assessment is substituted if the service is disconnected.</p>
-      </div>
-      <div class="coach-workspace">
-        <div class="coach-mode" id="coachMode" role="status">AI connection pending</div>
-        <form id="coachForm" novalidate>
-          <label class="coach-field-label" for="coachTask">Essay question</label>
-          <input id="coachTask" type="text" maxlength="1500" placeholder="Paste the Task 2 question you are answering" aria-describedby="taskHelp">
-          <p class="coach-help" id="taskHelp">Needed to assess Task Response. You can ask a ready-made question without a draft.</p>
-          <label class="coach-field-label" for="coachEssay">Your essay</label>
-          <p class="coach-help" id="coachHelp">Write your own draft. Remove names and personal details before sending it to the AI service.</p>
-          <textarea id="coachEssay" rows="9" maxlength="12000" placeholder="Paste or write your essay here. The AI will assess it, explain strengths and suggest improvements." aria-describedby="coachHelp coachWordCount"></textarea>
-          <div class="coach-input-meta"><span id="coachWordCount">0 words</span><span>Up to 12,000 characters</span></div>
-          <fieldset class="coach-focus"><legend>Ask Scribe AI</legend>
-            <div class="coach-questions">
-              <button type="button" class="coach-question" data-focus="structure">How can I improve my structure?</button>
-              <button type="button" class="coach-question" data-focus="argument">How can I develop my ideas?</button>
-              <button type="button" class="coach-question" data-focus="vocabulary">How can I improve my vocabulary?</button>
-              <button type="button" class="coach-question" data-focus="grammar">Which grammar should I work on?</button>
-            </div>
-          </fieldset>
-          <p class="coach-help">Tapping a question sends it to the AI, together with your draft if you have added one.</p>
-          <button class="btn btn-primary coach-submit" id="coachSubmit" type="submit">Assess my essay</button>
-          <p class="coach-notice" id="coachNotice" role="status" aria-live="polite"></p>
-        </form>
-        <div class="coach-response" id="coachResponse" tabindex="-1" hidden>
-          <span class="tag" id="coachResponseMode">AI FEEDBACK</span>
-          <h3 id="coachResponseTitle">Your writing feedback</h3>
-          <div id="coachObservations"></div>
-          <p class="coach-next-step" id="coachNextStep"></p>
-          <p class="coach-help">Check every suggestion. Your teacher's task rules come first.</p>
-        </div>
-      </div>
-    </section>
+
 
     <section class="section prompt-section" id="prompt-lab">
       <div class="section-heading centered reveal">
@@ -421,7 +377,7 @@
       <div class="section-heading centered reveal">
         <span class="section-number">07 / ESSAY LAB</span>
         <h2>An example essay,<br><span>with an illustrative review.</span></h2>
-        <p>This static teaching example is separate from the three pilot essays. The review is prewritten: this website does not analyse submitted text or call an AI model.</p>
+        <p>This static teaching example is separate from the three pilot essays. The review is prewritten: the live coach opens on its own page.</p>
       </div>
 
       <div class="essay-tabs reveal">
@@ -483,13 +439,13 @@
 
       <div class="ai-tutor-card reveal" id="ai-tutor">
         <div class="ai-tutor-qr-wrap">
-          <img src="ai-tutor-qr.png" alt="QR code opening the Scribe AI coach section on this project website" width="150" height="150" loading="lazy">
+          <img src="assets/amike-qr.svg" alt="QR code opening the Amike AI writing studio" width="150" height="150" loading="lazy">
         </div>
         <div class="ai-tutor-copy">
           <span class="tag">KEEP PRACTISING</span>
-          <h3>Bring your own draft to Scribe AI.</h3>
-          <p>Ask a ready-made question or submit an essay and its task for a four-criterion AI review. Scribe AI is designed to give feedback rather than write a complete essay for you. Scan the QR code to open the coach on your phone.</p>
-          <a class="btn btn-ghost ai-tutor-link" href="#scribe-ai">Open the writing coach</a>
+          <h3>Bring your own draft to Amike AI.</h3>
+          <p>Ask a ready-made question or submit an essay and its task for a four-criterion AI review. Amike AI is designed to give feedback rather than write a complete essay for you. Scan the QR code to open the coach on your phone.</p>
+          <a class="btn btn-ghost ai-tutor-link" href="amike/index.html">Open the writing coach</a>
         </div>
       </div>
     </section>
@@ -573,20 +529,7 @@
       </div>
     </section>
 
-    <section class="section rubric-section">
-      <div class="section-heading reveal">
-        <span class="section-number">09 / ASSESSMENT</span>
-        <h2>Quality + <span>ownership.</span></h2>
-      </div>
 
-      <div class="rubric-grid reveal">
-        <div class="rubric-card"><span>01</span><h3>Grammar</h3><p>Accurate and varied grammar for the task.</p></div>
-        <div class="rubric-card"><span>02</span><h3>Vocabulary</h3><p>Varied, precise and appropriate vocabulary.</p></div>
-        <div class="rubric-card"><span>03</span><h3>Organization</h3><p>Clear progression, effective paragraphs and cohesion.</p></div>
-        <div class="rubric-card ownership"><span>04</span><h3>Originality</h3><p>Personal position, examples and voice.</p></div>
-        <div class="rubric-card ownership"><span>05</span><h3>Oral explanation</h3><p>Clearly explains, paraphrases and defends choices.</p></div>
-      </div>
-    </section>
 
 
     <section class="section conclusion-section">
@@ -614,12 +557,12 @@
 
       <div class="faq-list">
         <details>
-          <summary>Does Scribe AI write a complete essay for me?</summary>
+          <summary>Does Amike AI write a complete essay for me?</summary>
           <p>The new coach is designed for feedback and reflection. It offers observations and questions so that you make your own revisions, rather than providing a finished essay.</p>
         </details>
         <details>
           <summary>Is the writing coach connected to an AI model?</summary>
-          <p>Read the connection label above the draft field. If the service is disconnected or unavailable, no assessment is produced. When connected, submitting a draft sends it to the AI service for analysis. Band estimates are approximate, not official IELTS results.</p>
+          <p>Open Amike AI to request feedback. If the service is disconnected or unavailable, no assessment is produced. When connected, submitting a draft sends it to the AI service for analysis. Band estimates are approximate, not official IELTS results.</p>
         </details>
         <details>
           <summary>Should students use AI when writing essays?</summary>
@@ -649,127 +592,31 @@
     </div>
   </div>
 
-  <!-- Scribe AI Feedback & Reviews Modal -->
+  <!-- Amike AI Feedback & Reviews Modal -->
   <div class="feedback-overlay" id="feedbackOverlay" aria-hidden="true">
     <div class="feedback-modal" role="dialog" aria-modal="true" aria-labelledby="feedbackModalTitle" aria-describedby="feedbackModalDesc">
       <button class="feedback-close" id="feedbackClose" type="button" aria-label="Close feedback window">×</button>
 
       <div class="feedback-header">
-        <span class="section-number">SCRIBE AI · STUDENT FEEDBACK</span>
-        <h2 id="feedbackModalTitle">Student experiences &amp; <span>your feedback.</span></h2>
-        <p id="feedbackModalDesc">Explore clearly labelled example feedback cards. They are fictional interface examples, not evidence of student outcomes. You can also leave feedback if submissions are connected.</p>
+        <h2 id="feedbackModalTitle">Help improve Amike AI</h2>
+        <p id="feedbackModalDesc">What should we improve or add next?</p>
       </div>
-
-      <!-- Section A: Review Cards -->
-      <section class="feedback-reviews-section" aria-labelledby="reviewsHeading">
-        <div class="reviews-section-head">
-          <div>
-            <h3 id="reviewsHeading">Example Feedback &amp; Community Reviews</h3>
-            <span class="demo-disclaimer-badge" title="Initial cards shown below are illustrative examples">
-              <span class="badge-dot"></span> Illustrative Demo Reviews (Sample Examples)
-            </span>
-          </div>
-          <span class="reviews-sync-status" id="reviewsSyncStatus" aria-live="polite">Showing illustrative examples</span>
-        </div>
-
-        <div class="reviews-grid" id="reviewsGrid"></div>
-        <button class="btn btn-ghost reviews-more" type="button" id="reviewsMore" aria-expanded="false" aria-controls="reviewsGrid">Read 6 more examples</button>
-        <p class="reviews-count" id="reviewsCount" aria-live="polite"></p>
-      </section>
-
-      <div class="feedback-divider" role="separator"></div>
-
-      <!-- Section B: Leave Your Own Feedback -->
-      <section class="feedback-form-section" aria-labelledby="formHeading">
-        <div class="form-section-head">
-          <h3 id="formHeading">Leave Your Own Feedback</h3>
-          <p>Fields marked with <span class="req-star">*</span> are required. Your submission helps improve Scribe AI.</p>
-        </div>
-
-        <form id="feedbackForm" novalidate>
-          <div class="form-row-2">
-            <div class="form-group">
-              <label for="fbFullName">Full name <span class="req-star">*</span></label>
-              <input type="text" id="fbFullName" name="fullName" placeholder="e.g., Ayan Serikov" autocomplete="name" required>
-              <span class="field-error" id="errFullName" role="alert"></span>
-            </div>
-
-            <div class="form-group">
-              <label id="starRatingLabel">Star rating (0 to 5) <span class="req-star">*</span></label>
-              <div class="star-rating-control" role="radiogroup" aria-labelledby="starRatingLabel">
-                <button type="button" class="zero-star-btn" id="zeroStarBtn" data-value="0" aria-label="0 stars">0★</button>
-                <div class="stars-list" id="starsList">
-                  <button type="button" class="star-btn" data-value="1" aria-label="1 star">★</button>
-                  <button type="button" class="star-btn" data-value="2" aria-label="2 stars">★</button>
-                  <button type="button" class="star-btn" data-value="3" aria-label="3 stars">★</button>
-                  <button type="button" class="star-btn" data-value="4" aria-label="4 stars">★</button>
-                  <button type="button" class="star-btn" data-value="5" aria-label="5 stars">★</button>
-                </div>
-                <span class="rating-readout" id="ratingReadout">Not selected</span>
-              </div>
-              <input type="hidden" id="fbRating" name="rating" value="">
-              <span class="field-error" id="errRating" role="alert"></span>
-            </div>
-          </div>
-
-          <div class="form-row-2">
-            <div class="form-group">
-              <label for="fbGrade">Grade <span class="opt-tag">(optional)</span></label>
-              <select id="fbGrade" name="grade">
-                <option value="">Select grade (optional)</option>
-                <option value="Grade 7">Grade 7</option>
-                <option value="Grade 8">Grade 8</option>
-                <option value="Grade 9">Grade 9</option>
-                <option value="Grade 10">Grade 10</option>
-                <option value="Grade 11">Grade 11</option>
-                <option value="Grade 12">Grade 12</option>
-                <option value="Teacher / Educator">Teacher / Educator</option>
-                <option value="Other">Other</option>
-              </select>
-            </div>
-
-            <div class="form-group">
-              <label for="fbSchool">School <span class="opt-tag">(optional)</span></label>
-              <input type="text" id="fbSchool" name="school" placeholder="e.g., NIS / Lyceum / Secondary School">
-            </div>
-          </div>
-
-          <div class="form-group">
-            <label for="fbReviewText">Written review <span class="req-star">*</span></label>
-            <textarea id="fbReviewText" name="reviewText" rows="3" placeholder="Share how Scribe AI helped with your essay structure, grammar explanations, or writing confidence..." required></textarea>
-            <span class="field-error" id="errReviewText" role="alert"></span>
-          </div>
-
-          <div class="form-group consent-group">
-            <label class="checkbox-label" for="fbPublicConsent">
-              <input type="checkbox" id="fbPublicConsent" name="publicConsent">
-              <span>I consent to having my review displayed publicly.</span>
-            </label>
-          </div>
-
-          <div class="form-status-banner" id="formStatusBanner" role="status" aria-live="polite" hidden></div>
-
-          <div class="form-actions">
-            <button type="submit" class="btn btn-primary fb-submit-btn" id="fbSubmitBtn">
-              <span class="btn-label">Submit Feedback</span>
-              <span class="btn-spinner" aria-hidden="true"></span>
-            </button>
-            <p class="privacy-note">Public display requires your consent and moderator approval, regardless of the rating.</p>
-          </div>
-        </form>
-      </section>
+      <form id="suggestionForm">
+        <label for="suggestion">Your idea</label>
+        <textarea id="suggestion" required minlength="3" maxlength="1500" rows="4"></textarea>
+        <button class="btn btn-primary" type="submit">Open email draft</button>
+        <p>Your mail app opens with your suggestion. Press Send there to share it with the project team.</p>
+      </form>
     </div>
   </div>
 
   <footer>
-    <div><strong>AI Writing Balance</strong><span>Scribe AI · School Research Project · 2026</span></div>
+    <div><strong>AI Writing Balance</strong><span>Amike AI · School Research Project · 2026</span></div>
     <div><span>General Education School No. 215 · Almaty</span><span>Grade 11 · English Education Research</span></div>
   </footer>
 
-  <!-- Optional EmailJS SDK (loaded asynchronously if configured) -->
-  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
   <script src="config.js"></script>
   <script src="script.js"></script>
-  <script src="coach.js"></script>
+
 </body>
 </html>
