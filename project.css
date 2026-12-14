@@ -188,3 +188,17 @@ footer{font-size:13px;color:#c0d2e8;gap:24px}footer strong{font-size:16px;color:
   footer{padding:26px 20px 80px}.feedback-header p{font-size:14px}
 }
 @media(max-width:360px){.logo{font-size:12px}.logo-mark{display:none}.skills-grid{grid-template-columns:1fr}.school-identity h2{font-size:21px}.coach-workspace{padding:16px}.section{padding-left:16px;padding-right:16px}}
+.zone-card.green  { --zone-glow: 62, 255, 158; }
+.zone-card.yellow { --zone-glow: 255, 215, 73; }
+.zone-card.red    { --zone-glow: 255, 92, 115; }
+
+.zones .zone-card.active {
+  background: linear-gradient(135deg,
+    rgba(var(--zone-glow), .28),
+    rgba(var(--zone-glow), .06)) #112a43;
+  border-color: rgb(var(--zone-glow));
+  box-shadow:
+    inset 0 0 0 1px rgb(var(--zone-glow)),
+    0 0 18px rgba(var(--zone-glow), .55),
+    0 0 34px rgba(var(--zone-glow), .23);
+}
